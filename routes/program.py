@@ -5,7 +5,8 @@ from flask import Blueprint, request, jsonify
 
 from database import get_db
 from csv_parser import parse_csv
-from exercise_variants import build_options, split_variants
+from exercise_catalog import dropdown_options
+from exercise_variants import split_variants
 
 program_bp = Blueprint('program', __name__)
 
@@ -160,18 +161,9 @@ def get_exercises(week, day):
         'SELECT exercise_name, cue FROM exercises ORDER BY sort_order'
     ).fetchall()
 
-    # Exercises already used in saved workouts (including ones typed in as
-    # "other") are offered too. A note-only entry counts only if it has text,
-    # because every scheduled exercise gets a blank note row on save.
-    history_rows = db.execute(
-        '''SELECT exercise_name FROM set_entries
-           UNION
-           SELECT exercise_name FROM notes
-           WHERE length(note_text) > 0'''
-    ).fetchall()
-    options = build_options(
-        [r['exercise_name'] for r in all_rows] + [r['exercise_name'] for r in history_rows]
-    )
+    # Program exercises plus names from saved workouts (including ones typed in
+    # as "other"), minus any the user has hidden on the Manage Exercises page.
+    options = dropdown_options(db)
     cues = {}
     for r in all_rows:
         if r['cue'] and r['exercise_name'] not in cues:

@@ -36,6 +36,9 @@ def create_app(test_config=None):
     from routes.state import state_bp
     app.register_blueprint(state_bp)
 
+    from routes.exercises import exercises_bp
+    app.register_blueprint(exercises_bp)
+
     # Index route - serve the main HTML page
     @app.route('/')
     def index():
