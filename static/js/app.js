@@ -5,6 +5,7 @@ const router = {
         { pattern: /^#\/workout\/(\d+)\/(\d+)$/, view: 'workout', params: ['week', 'day'] },
         { pattern: /^#\/history\/(\d+)$/, view: 'history-detail', params: ['id'] },
         { pattern: /^#\/history$/, view: 'history', params: [] },
+        { pattern: /^#\/exercises$/, view: 'manage-exercises', params: [] },
         { pattern: /^#\/upload$/, view: 'upload', params: [] },
         { pattern: /^#\/$/, view: 'day-select', params: [] }
     ],
@@ -53,7 +54,7 @@ const router = {
         navLinks.forEach(link => link.classList.remove('active'));
 
         let activeNav = 'home';
-        if (hash.startsWith('#/history')) {
+        if (hash.startsWith('#/history') || hash.startsWith('#/exercises')) {
             activeNav = 'history';
         } else if (hash.startsWith('#/upload')) {
             activeNav = 'upload';
@@ -74,6 +75,7 @@ const router = {
             'workout': '/static/js/views/workout.js',
             'history': '/static/js/views/history.js',
             'history-detail': '/static/js/views/history.js',
+            'manage-exercises': '/static/js/views/history.js',
             'upload': '/static/js/views/upload.js'
         };
 

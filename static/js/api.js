@@ -39,6 +39,28 @@ const api = {
 
     exportHistoryUrl: () => '/api/sessions/export',
 
+    getManagedExercises: () => fetch('/api/exercises/manage').then(r => r.json()),
+
+    setExerciseHidden: (name, hidden) => fetch('/api/exercises/hide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, hidden })
+    }).then(async r => {
+        const json = await r.json();
+        json._status = r.status;
+        return json;
+    }),
+
+    renameExercise: (from, to, dryRun) => fetch('/api/exercises/rename', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to, dry_run: !!dryRun })
+    }).then(async r => {
+        const json = await r.json();
+        json._status = r.status;
+        return json;
+    }),
+
     getSession: (id) => fetch(`/api/sessions/${id}`).then(r => r.json()),
 
     uploadCSV: (file) => {
